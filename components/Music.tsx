@@ -16,43 +16,29 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
       className="group relative block h-28 w-28 shrink-0 sm:h-32 sm:w-32"
       style={{ transform: `rotate(${leans[i % leans.length]}deg)` }}
     >
-      {/* The CD — tucked behind the cover, slides out upward on hover (desktop) */}
-      <div
-        className="absolute left-1/2 top-0 z-0 hidden h-[85%] w-[85%] -translate-x-1/2 -translate-y-[15%] rounded-full opacity-0 transition-all duration-300 ease-out group-hover:-translate-y-[55%] group-hover:opacity-100 sm:block"
-        style={{
-          background:
-            "repeating-radial-gradient(circle at center, #1a1a1a 0px, #1a1a1a 2px, #090909 2px, #090909 4px)",
-          boxShadow: "0 6px 16px rgba(0,0,0,.4)",
-        }}
-      >
+      {/* The CD — peeks out above the cover. Always shown (and spinning) on
+          mobile since there's no hover; on sm+ it stays tucked behind until hover.
+          Position/opacity live on this outer div; rotation lives on the inner
+          disc div so the two transforms don't clash. */}
+      <div className="absolute left-1/2 top-0 z-0 h-[85%] w-[85%] -translate-x-1/2 -translate-y-[55%] opacity-100 transition-opacity duration-300 ease-out sm:-translate-y-[15%] sm:opacity-0 sm:group-hover:-translate-y-[55%] sm:group-hover:opacity-100">
         <div
-          className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-black/40"
-          style={{ backgroundColor: track.color }}
+          className="h-full w-full animate-spin rounded-full sm:[animation-play-state:paused] sm:group-hover:[animation-play-state:running]"
+          style={{
+            background:
+              "repeating-radial-gradient(circle at center, #1a1a1a 0px, #1a1a1a 2px, #090909 2px, #090909 4px)",
+            boxShadow: "0 6px 16px rgba(0,0,0,.4)",
+            animationDuration: "4s",
+          }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={track.art} alt="" className="h-full w-full object-cover" />
+          <div
+            className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-black/40"
+            style={{ backgroundColor: track.color }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={track.art} alt="" className="h-full w-full object-cover" />
+          </div>
+          <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6]" />
         </div>
-        <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6]" />
-      </div>
-
-      {/* Mobile — CD always popped out below the cover, spinning continuously */}
-      <div
-        className="absolute left-1/2 bottom-0 z-20 h-[55%] w-[55%] -translate-x-1/2 translate-y-[45%] animate-spin rounded-full sm:hidden"
-        style={{
-          background:
-            "repeating-radial-gradient(circle at center, #1a1a1a 0px, #1a1a1a 2px, #090909 2px, #090909 4px)",
-          boxShadow: "0 4px 10px rgba(0,0,0,.4)",
-          animationDuration: "4s",
-        }}
-      >
-        <div
-          className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-black/40"
-          style={{ backgroundColor: track.color }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={track.art} alt="" className="h-full w-full object-cover" />
-        </div>
-        <div className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6]" />
       </div>
 
       {/* The album cover */}
