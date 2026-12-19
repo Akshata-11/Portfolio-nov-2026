@@ -5,7 +5,10 @@ import CompanyLogo from "@/components/CompanyLogo";
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 border-b border-border px-6 py-20">
+    <section
+      id="experience"
+      className="section-gradient-blue scroll-mt-24 border-b border-border px-6 py-20"
+    >
       <div className="mx-auto max-w-5xl">
         <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Experience
