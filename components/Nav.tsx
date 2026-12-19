@@ -70,7 +70,7 @@ export default function Nav() {
         <div
           className={`mx-auto transition-all duration-500 ease-out ${
             scrolled
-              ? "mt-3 max-w-3xl rounded-2xl border border-border/50 bg-background/60 shadow-md backdrop-blur-lg"
+              ? "mt-3 max-w-3xl rounded-2xl bg-background/60 shadow-md backdrop-blur-lg"
               : "max-w-5xl bg-transparent"
           }`}
         >
