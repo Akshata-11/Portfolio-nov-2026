@@ -15,9 +15,8 @@ export default function Music() {
           open it in Spotify.
         </p>
 
-        <div className="no-scrollbar mt-6 overflow-x-auto pb-4 pt-20">
-          <div className="mx-auto w-fit px-2">
-            <div className="flex flex-nowrap items-end gap-6">
+        <div className="mt-6 pb-4 pt-20">
+          <div className="mx-auto grid max-w-md grid-cols-2 place-items-center gap-x-6 gap-y-10 sm:max-w-none sm:grid-cols-3 sm:gap-8 md:grid-cols-5">
             {tracks.map((track, i) => (
               <a
                 key={track.title}
@@ -67,7 +66,6 @@ export default function Music() {
                 </div>
               </a>
             ))}
-            </div>
           </div>
         </div>
       </div>
