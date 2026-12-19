@@ -116,7 +116,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="primary-nav-links"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="absolute left-4 top-1/2 -translate-y-1/2 rounded-md border border-border p-2 text-muted md:hidden"
+              className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md border border-border text-muted md:hidden"
             >
               {open ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
             </button>
