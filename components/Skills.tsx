@@ -2,10 +2,7 @@ import { skillGroups } from "@/lib/resume-data";
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="section-gradient-yellow scroll-mt-24 border-b border-border px-6 py-20"
-    >
+    <section id="skills" className="scroll-mt-24 border-b border-border px-6 py-20">
       <div className="mx-auto max-w-5xl">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           <span className="text-foreground">Skills</span>{" "}
