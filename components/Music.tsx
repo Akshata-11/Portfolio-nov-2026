@@ -20,7 +20,7 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
           mobile since there's no hover; on sm+ it stays tucked behind until hover.
           Position/opacity live on this outer div; rotation lives on the inner
           disc div so the two transforms don't clash. */}
-      <div className="absolute left-1/2 top-0 z-0 h-[65%] w-[65%] -translate-x-1/2 -translate-y-[55%] opacity-100 transition-opacity duration-300 ease-out sm:h-[85%] sm:w-[85%] sm:-translate-y-[15%] sm:opacity-0 sm:group-hover:-translate-y-[55%] sm:group-hover:opacity-100">
+      <div className="absolute left-1/2 top-0 z-0 h-[50%] w-[50%] -translate-x-1/2 -translate-y-[55%] opacity-100 transition-opacity duration-300 ease-out sm:h-[85%] sm:w-[85%] sm:-translate-y-[15%] sm:opacity-0 sm:group-hover:-translate-y-[55%] sm:group-hover:opacity-100">
         <div
           className="h-full w-full animate-spin rounded-full sm:[animation-play-state:paused] sm:group-hover:[animation-play-state:running]"
           style={{
@@ -31,13 +31,13 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
           }}
         >
           <div
-            className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-black/40"
+            className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-black/40 sm:h-10 sm:w-10"
             style={{ backgroundColor: track.color }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={track.art} alt="" className="h-full w-full object-cover" />
           </div>
-          <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6]" />
+          <div className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6] sm:h-1.5 sm:w-1.5" />
         </div>
       </div>
 
