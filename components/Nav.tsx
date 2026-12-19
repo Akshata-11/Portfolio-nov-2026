@@ -70,8 +70,8 @@ export default function Nav() {
         <div
           className={`mx-auto transition-all duration-500 ease-out ${
             scrolled
-              ? "mt-3 max-w-3xl rounded-2xl border border-border bg-background/60 shadow-lg backdrop-blur-lg"
-              : "max-w-5xl border-b border-border bg-background/60 backdrop-blur-lg"
+              ? "mt-3 max-w-3xl rounded-2xl border border-border shadow-lg backdrop-blur-lg [background:linear-gradient(135deg,color-mix(in_srgb,#3b82f6_8%,color-mix(in_srgb,var(--background)_60%,transparent)),color-mix(in_srgb,var(--background)_60%,transparent))]"
+              : "max-w-5xl border-b border-border backdrop-blur-lg [background:linear-gradient(135deg,color-mix(in_srgb,#3b82f6_8%,color-mix(in_srgb,var(--background)_60%,transparent)),color-mix(in_srgb,var(--background)_60%,transparent))]"
           }`}
         >
           <nav className="relative mx-auto h-14 px-6" aria-label="Primary">
