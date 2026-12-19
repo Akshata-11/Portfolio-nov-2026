@@ -62,7 +62,7 @@ export default function Nav() {
       <a
         href="#about"
         aria-label="Akshata Kawale"
-        className="fixed right-4 top-4 z-50 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background shadow-md sm:right-6"
+        className="fixed right-4 top-4 z-50 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background shadow-md sm:right-6 md:flex"
       >
         AK
       </a>
@@ -116,7 +116,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="primary-nav-links"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="absolute left-0 top-1/2 -translate-y-1/2 rounded-md border border-border p-2 text-muted md:hidden"
+              className="absolute left-4 top-1/2 -translate-y-1/2 rounded-md border border-border p-2 text-muted md:hidden"
             >
               {open ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
             </button>
