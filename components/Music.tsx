@@ -54,9 +54,6 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
 }
 
 export default function Music() {
-  const columns: Track[][] = [[], []];
-  tracks.forEach((track, i) => columns[i % 2].push(track));
-
   return (
     <section id="music" className="scroll-mt-24 border-b border-border px-6 py-20">
       <div className="mx-auto max-w-5xl">
@@ -68,19 +65,19 @@ export default function Music() {
           open it in Spotify.
         </p>
 
-        <div className="mt-14 grid grid-cols-2 gap-6 pb-4 sm:gap-10">
-          {columns.map((col, colIndex) => (
-            <div
-              key={colIndex}
-              className={`flex flex-col items-center gap-14 sm:gap-20 ${
-                colIndex === 1 ? "mt-16 sm:mt-24" : ""
-              }`}
-            >
-              {col.map((track, j) => (
-                <AlbumCard key={track.title} track={track} i={colIndex * 2 + j} />
-              ))}
-            </div>
-          ))}
+        {/* Mobile: staggered two-column zigzag (odd items offset down).
+            sm+: back to the original single scrollable row. */}
+        <div className="no-scrollbar mt-14 overflow-x-visible pb-4 sm:overflow-x-auto">
+          <div className="mx-auto grid grid-cols-2 place-items-center gap-x-6 gap-y-14 sm:flex sm:w-fit sm:flex-nowrap sm:place-items-stretch sm:gap-6 sm:px-2">
+            {tracks.map((track, i) => (
+              <div
+                key={track.title}
+                className={`${i % 2 === 1 ? "mt-16" : ""} sm:mt-0`}
+              >
+                <AlbumCard track={track} i={i} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
