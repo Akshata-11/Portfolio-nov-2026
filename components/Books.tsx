@@ -69,9 +69,9 @@ export default function Books() {
           open it.
         </p>
 
-        <div className="no-scrollbar mt-10 overflow-x-auto pb-2">
+        <div className="mt-10">
           <div className="mx-auto w-fit px-2">
-            <div className="flex items-end gap-[3px]">
+            <div className="flex flex-wrap items-end justify-center gap-[3px]">
               {books.map((book, i) => {
                 const pulling = pullingOut === book.title;
                 return (
