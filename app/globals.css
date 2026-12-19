@@ -22,6 +22,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --font-sans: var(--font-jetbrains-mono);
   --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-playfair-display);
 }
 
 html {
