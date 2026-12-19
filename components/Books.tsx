@@ -182,7 +182,7 @@ export default function Books() {
 
             {/* The page — always underneath, this is what you're "reading" */}
             <div className="absolute inset-0 flex flex-col rounded-r-sm bg-[#f7f1e3] p-5 shadow-[inset_0_0_30px_rgba(0,0,0,0.08)] sm:p-8">
-              <div className="flex-1 overflow-y-auto">
+              <div className="no-scrollbar flex-1 overflow-y-auto">
                 <h3 className="text-center font-serif text-lg font-bold text-[#2a2117] sm:text-2xl">
                   {selected.title}
                 </h3>
@@ -200,11 +200,11 @@ export default function Books() {
 
             {/* The cover — hinged on the left, flips open to reveal the page */}
             <div
-              className="absolute inset-0 origin-left rounded-r-sm shadow-2xl transition-transform duration-[1100ms] ease-[cubic-bezier(0.65,0,0.35,1)] [transform-style:preserve-3d]"
+              className="absolute inset-0 origin-left rounded-r-sm shadow-2xl transition-transform duration-[1100ms] ease-[cubic-bezier(0.65,0,0.35,1)] [transform-style:preserve-3d] [will-change:transform]"
               style={{ transform: open ? "rotateY(-135deg)" : "rotateY(0deg)" }}
             >
               <div
-                className="absolute inset-0 overflow-hidden rounded-r-sm [backface-visibility:hidden]"
+                className="absolute inset-0 overflow-hidden rounded-r-sm [backface-visibility:hidden] [transform:translateZ(0)] [will-change:transform]"
                 style={{
                   backgroundColor: selected.color,
                   boxShadow:
@@ -220,8 +220,7 @@ export default function Books() {
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-black/25" />
               </div>
               <div
-                className="absolute inset-0 rounded-r-sm bg-[#efe6d2] shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] [backface-visibility:hidden]"
-                style={{ transform: "rotateY(180deg)" }}
+                className="absolute inset-0 rounded-r-sm bg-[#efe6d2] shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(0)] [will-change:transform]"
               />
             </div>
           </div>
