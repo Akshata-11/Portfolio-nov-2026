@@ -35,9 +35,9 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
         <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6]" />
       </div>
 
-      {/* Mobile — CD always popped out above the cover, spinning continuously */}
+      {/* Mobile — CD always popped out below the cover, spinning continuously */}
       <div
-        className="absolute left-1/2 top-0 z-20 h-[55%] w-[55%] -translate-x-1/2 -translate-y-[45%] animate-spin rounded-full sm:hidden"
+        className="absolute left-1/2 bottom-0 z-20 h-[55%] w-[55%] -translate-x-1/2 translate-y-[45%] animate-spin rounded-full sm:hidden"
         style={{
           background:
             "repeating-radial-gradient(circle at center, #1a1a1a 0px, #1a1a1a 2px, #090909 2px, #090909 4px)",
