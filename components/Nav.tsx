@@ -124,7 +124,7 @@ export default function Nav() {
         {open && (
           <div
             id="primary-nav-links"
-            className="mx-auto flex max-w-3xl flex-col gap-1 border-t border-border bg-background/95 p-3 backdrop-blur-lg md:hidden"
+            className="absolute inset-x-0 top-full z-50 mx-auto flex max-w-3xl flex-col gap-1 rounded-2xl border border-border bg-background/95 p-3 shadow-lg backdrop-blur-lg md:hidden"
           >
             {sections.map((s) => (
               <a
