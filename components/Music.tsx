@@ -1,7 +1,9 @@
 import { tracks } from "@/lib/resume-data";
 
-// Deterministic lean angles so the crate looks hand-stacked, not uniform.
+// Deterministic lean angles and vertical jitter so the grid looks
+// hand-scattered rather than lined up in neat rows.
 const leans = [-4, 3, -2, 5, -3, 2];
+const jitters = [0, 18, -10, 8, -16, 4, 14, -6, 10, 0];
 
 export default function Music() {
   return (
@@ -27,7 +29,9 @@ export default function Music() {
                 rel="noreferrer noopener"
                 aria-label={`Open ${track.title} by ${track.artist} on Spotify`}
                 className="group relative block h-28 w-28 shrink-0 sm:h-32 sm:w-32"
-                style={{ transform: `rotate(${leans[i % leans.length]}deg)` }}
+                style={{
+                  transform: `rotate(${leans[i % leans.length]}deg) translateY(${jitters[i % jitters.length]}px)`,
+                }}
               >
                 {/* The CD — tucked behind the cover, slides out upward on hover */}
                 <div
