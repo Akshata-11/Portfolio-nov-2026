@@ -103,6 +103,8 @@ export const experience: ExperienceEntry[] = [
     role: "Web Developer Intern",
     period: "Jul – Oct 2025",
     flair: "Internship",
+    website: "https://www.neuxaglobal.com",
+    logo: "/logos/neuxa.png",
     tech: ["javascript"],
     bullets: [
       "Built frontend interfaces and integrated them with RESTful APIs for seamless data display and user interactions",
@@ -115,6 +117,8 @@ export const experience: ExperienceEntry[] = [
     role: "Associate Software Developer",
     period: "Oct 2022 – Jul 2025",
     flair: "50% efficiency gained",
+    website: "https://www.fci-ccm.com",
+    logo: "/logos/fci-ccm.png",
     bullets: [
       "Designed and built dynamic letter templates and customer-facing document layouts for ICICI Bank using Quadient Inspire Designer",
       "Implemented complex UI logic and conditional rendering for personalized customer statements delivered via email and PDF",

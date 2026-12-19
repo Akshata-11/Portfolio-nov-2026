@@ -37,10 +37,14 @@ export default function CompanyLogo({
 
   if (logo) {
     return (
-      <div
-        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white ${size}`}
-      >
-        <Image src={logo} alt={`${company} logo`} width={44} height={44} className="h-full w-full object-contain p-1.5" />
+      <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg ${size}`}>
+        <Image
+          src={logo}
+          alt={`${company} logo`}
+          width={44}
+          height={44}
+          className="h-full w-full object-contain"
+        />
       </div>
     );
   }
