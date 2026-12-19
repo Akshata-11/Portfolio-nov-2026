@@ -240,7 +240,7 @@ export default function Books() {
                 <img
                   src={bookCoverUrl(selected)}
                   alt={`${selected.title} cover`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-black/25" />
               </div>
