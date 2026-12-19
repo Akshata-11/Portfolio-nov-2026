@@ -71,7 +71,7 @@ export default function Nav() {
           className={`mx-auto transition-all duration-500 ease-out ${
             scrolled
               ? "mt-3 max-w-3xl rounded-2xl border border-border bg-background/60 shadow-lg backdrop-blur-lg"
-              : "max-w-5xl border-b border-border bg-background/60 backdrop-blur-lg"
+              : "max-w-5xl bg-transparent"
           }`}
         >
           <nav className="relative mx-auto h-14 px-6" aria-label="Primary">
