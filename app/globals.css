@@ -26,7 +26,7 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #fb923c var(--background);
+  scrollbar-color: var(--accent) var(--background);
 }
 
 ::-webkit-scrollbar {
@@ -38,13 +38,13 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #fb923c;
+  background: var(--accent);
   border-radius: 9999px;
   border: 2px solid var(--background);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
+  background: color-mix(in srgb, var(--accent) 85%, black);
 }
 
 @media (prefers-reduced-motion: reduce) {

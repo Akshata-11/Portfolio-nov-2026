@@ -211,49 +211,41 @@ export type Track = {
   color: string;
 };
 
-// Placeholder picks — swap in your real favorites whenever you're ready.
 export const tracks: Track[] = [
   {
-    genre: "Lo-fi",
-    title: "Deep Focus — Productive Lo-Fi",
-    artist: "FM STAR",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/66/3a/48/663a486e-4446-2816-18bf-ac45140f7543/4550796331667_cover.jpg/600x600bb.jpg",
-    color: "#38BDF8",
-  },
-  {
-    genre: "Indie Pop",
-    title: "Good Good Feelings (Bedroom Version)",
-    artist: "Zayde Wølf",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/e7/e4/aae7e479-8254-bbc3-a451-393d55e0c087/708208409396_cover.jpg/600x600bb.jpg",
-    color: "#F472B6",
-  },
-  {
-    genre: "Synthwave",
-    title: "Synthwave",
-    artist: "Worship",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/d2/30/e3/d230e3b9-e3ad-026a-ee3b-3d83002907ae/artwork.jpg/600x600bb.jpg",
+    genre: "Hip-Hop",
+    title: "luther",
+    artist: "Kendrick Lamar & SZA",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/600x600bb.jpg",
     color: "#A855F7",
   },
   {
-    genre: "Bollywood",
-    title: "Samjhawan",
-    artist: "Arijit Singh & Shreya Ghoshal",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/96/02/c196024c-0636-fc8d-ab17-2c99ab105c57/886445984644.jpg/600x600bb.jpg",
-    color: "#F59E0B",
-  },
-  {
-    genre: "Acoustic",
-    title: "Coffee",
-    artist: "beabadoobee",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9a/9e/05/9a9e0570-bee1-20b5-e512-38b5e1168a76/192641174858_Cover.jpg/600x600bb.jpg",
-    color: "#84CC16",
-  },
-  {
-    genre: "R&B / Soul",
-    title: "Supernova",
-    artist: "Snoh Aalegra",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/17/75/11177586-6ecd-6183-ef18-11252eb229ca/193436490245_LLAlbumCover.jpg/600x600bb.jpg",
+    genre: "Hip-Hop",
+    title: "Runaway (feat. Pusha T)",
+    artist: "Kanye West",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d1/74/da/d174dacf-5782-dfe2-19f7-ce037dcd0237/00602527584935.rgb.jpg/600x600bb.jpg",
     color: "#EF4444",
+  },
+  {
+    genre: "Pop",
+    title: "Lost in It",
+    artist: "Gracie Abrams",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/d4/d3/10d4d3c1-1832-f04c-5883-39fe81ed21fa/26UM1IM32920.rgb.jpg/600x600bb.jpg",
+    color: "#F472B6",
+  },
+  {
+    genre: "R&B",
+    title: "Save Your Tears",
+    artist: "The Weeknd",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/3a/f7/833af71b-2e0c-3303-24f5-8f5c546c073b/20UMGIM21167.rgb.jpg/600x600bb.jpg",
+    color: "#38BDF8",
+  },
+  {
+    genre: "Indie",
+    title: "Co2",
+    artist: "Prateek Kuhad",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/b2/5e/13b25e33-746d-9567-0c36-b11af5b55ab0/075679754943.jpg/600x600bb.jpg",
+    color: "#84CC16",
   },
 ];
 
