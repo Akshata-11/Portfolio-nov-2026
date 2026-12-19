@@ -62,7 +62,7 @@ export default function Nav() {
       <a
         href="#about"
         aria-label="Akshata Kawale"
-        className="fixed right-4 top-4 z-50 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background shadow-md sm:right-6 md:flex"
+        className="fixed right-4 top-4 z-50 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background shadow-md sm:right-6"
       >
         AK
       </a>
