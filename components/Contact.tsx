@@ -9,6 +9,7 @@ import {
   CopyIcon,
   GithubIcon,
   LinkedinIcon,
+  TwitterIcon,
 } from "@/components/icons";
 
 export default function Contact() {
@@ -182,6 +183,15 @@ export default function Contact() {
                     className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:text-accent"
                   >
                     <LinkedinIcon className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={profile.twitter}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label="Twitter / X profile"
+                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:text-accent"
+                  >
+                    <TwitterIcon className="h-5 w-5" />
                   </a>
                 </div>
               </div>

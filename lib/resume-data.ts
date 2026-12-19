@@ -6,6 +6,7 @@ export const profile = {
   phone: "+91-7208320939",
   linkedin: "https://linkedin.com/in/akshata-kawale-243379151",
   github: "https://github.com/Akshata-11",
+  twitter: "https://x.com/akshatasunilka1",
   summary:
     "Frontend Developer with 3+ years of experience building performant, responsive, and accessible web applications. Proficient in React.js, Next.js, and TypeScript with deep expertise in component architecture, state management, and modern CSS. Currently leading a React-to-Next.js migration for improved SSR, SEO, and page performance.",
 };

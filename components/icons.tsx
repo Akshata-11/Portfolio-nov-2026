@@ -14,6 +14,14 @@ export function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M18.9 2H22l-7.6 8.68L23.3 22h-7l-5.47-7.15L4.56 22H1.46l8.13-9.29L1 2h7.17l4.94 6.53L18.9 2Zm-1.23 18h1.71L6.4 3.9H4.56L17.67 20Z" />
+    </svg>
+  );
+}
+
 export function MailIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
