@@ -76,13 +76,13 @@ export default function Projects() {
       className="relative border-b border-border"
       style={{ height: `${projects.length * 160}vh` }}
     >
-      <div className="sticky top-14 flex h-[calc(100vh-3.5rem)] flex-col justify-center overflow-hidden px-6 py-8 sm:py-16">
+      <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] flex-col justify-center overflow-hidden px-6 py-8 sm:py-16">
         <div className="mx-auto w-full max-w-5xl">
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
             Projects
           </h2>
 
-          <div className="relative mt-5 h-[300px] overflow-hidden sm:mt-8 sm:h-[440px]">
+          <div className="relative mt-5 h-[min(380px,55dvh)] overflow-hidden sm:mt-8 sm:h-[440px]">
             <div
               ref={trackRef}
               className="flex h-full gap-6"
