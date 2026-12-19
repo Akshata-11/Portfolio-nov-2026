@@ -67,13 +67,6 @@ export default function Contact() {
             />
             <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/25" />
 
-            <div className="absolute right-5 top-5 flex h-16 w-14 -rotate-3 flex-col items-center justify-center gap-0.5 border-2 border-dashed border-white/70 bg-[#f7f1e3]/90 shadow-md sm:h-20 sm:w-16">
-              <span className="text-base font-bold text-accent sm:text-lg">AK</span>
-              <span className="text-[8px] uppercase tracking-widest text-[#6b5d47]">
-                Mumbai
-              </span>
-            </div>
-
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-4 py-3 text-white">
               <span className="text-xs">The Starry Night — Vincent van Gogh</span>
               <span className="flex items-center gap-1 text-xs text-white/80 transition-transform group-hover:translate-x-1">
