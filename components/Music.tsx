@@ -67,7 +67,7 @@ export default function Music() {
 
         {/* Mobile: staggered two-column zigzag (odd items offset down).
             sm+: back to the original single scrollable row. */}
-        <div className="no-scrollbar mt-14 overflow-x-visible pb-4 sm:overflow-x-auto">
+        <div className="no-scrollbar mt-14 overflow-x-visible pb-4 sm:mt-0 sm:overflow-x-auto sm:pt-16">
           <div className="mx-auto grid grid-cols-2 place-items-center gap-x-6 gap-y-14 sm:flex sm:w-fit sm:flex-nowrap sm:place-items-stretch sm:gap-6 sm:px-2">
             {tracks.map((track, i) => (
               <div
