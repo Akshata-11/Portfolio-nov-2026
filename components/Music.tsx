@@ -20,7 +20,7 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
           mobile since there's no hover; on sm+ it stays tucked behind until hover.
           Position/opacity live on this outer div; rotation lives on the inner
           disc div so the two transforms don't clash. */}
-      <div className="absolute left-1/2 top-0 z-0 h-[50%] w-[50%] -translate-x-1/2 -translate-y-[55%] opacity-100 transition-opacity duration-300 ease-out sm:h-[85%] sm:w-[85%] sm:-translate-y-[15%] sm:opacity-0 sm:group-hover:-translate-y-[55%] sm:group-hover:opacity-100">
+      <div className="absolute left-1/2 top-0 z-0 h-[50%] w-[50%] -translate-x-1/2 -translate-y-[35%] opacity-100 transition-opacity duration-300 ease-out sm:h-[85%] sm:w-[85%] sm:-translate-y-[15%] sm:opacity-0 sm:group-hover:-translate-y-[55%] sm:group-hover:opacity-100">
         <div
           className="h-full w-full animate-spin rounded-full sm:[animation-play-state:paused] sm:group-hover:[animation-play-state:running]"
           style={{
