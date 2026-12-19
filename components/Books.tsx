@@ -88,8 +88,8 @@ export default function Books() {
                 type="button"
                 onClick={() => handleSpineClick(book)}
                 aria-label={`Open ${book.title} by ${book.author}`}
-                className={`group relative shrink-0 cursor-pointer rounded-t-[2px] hover:-translate-y-3 focus-visible:-translate-y-3 ${
-                  pulling ? "z-10 -translate-y-24 scale-105" : ""
+                className={`group relative shrink-0 cursor-pointer rounded-t-[2px] sm:hover:-translate-y-3 sm:focus-visible:-translate-y-3 ${
+                  pulling ? "z-10 sm:-translate-y-24 sm:scale-105" : ""
                 }`}
                 style={{
                   height: spineHeight(i),
