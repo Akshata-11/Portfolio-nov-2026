@@ -247,6 +247,13 @@ export const tracks: Track[] = [
     art: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/b2/5e/13b25e33-746d-9567-0c36-b11af5b55ab0/075679754943.jpg/600x600bb.jpg",
     color: "#84CC16",
   },
+  {
+    genre: "Pop",
+    title: "L'AMOUR DE MA VIE",
+    artist: "Billie Eilish",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg",
+    color: "#FACC15",
+  },
 ];
 
 export type Book = {
