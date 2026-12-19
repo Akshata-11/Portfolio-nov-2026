@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const PALETTE = [
   "#fd010c",
   "#0ea5e9",
@@ -24,16 +26,30 @@ function colorFor(name: string) {
 
 export default function CompanyLogo({
   company,
+  logo,
   className,
 }: {
   company: string;
+  logo?: string;
   className?: string;
 }) {
+  const size = className ?? "h-11 w-11";
+
+  if (logo) {
+    return (
+      <div
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white ${size}`}
+      >
+        <Image src={logo} alt={`${company} logo`} width={44} height={44} className="h-full w-full object-contain p-1.5" />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
       style={{ backgroundColor: colorFor(company) }}
-      className={`flex shrink-0 items-center justify-center rounded-xl font-serif text-sm font-bold italic text-white ${className ?? "h-11 w-11"}`}
+      className={`flex shrink-0 items-center justify-center rounded-xl font-serif text-sm font-bold italic text-white ${size}`}
     >
       {initials(company)}
     </div>

@@ -50,6 +50,7 @@ export type ExperienceEntry = {
   current?: boolean;
   flair?: string;
   website?: string;
+  logo?: string;
   tech?: string[];
   bullets: string[];
 };
@@ -62,6 +63,7 @@ export const experience: ExperienceEntry[] = [
     current: true,
     flair: "Leading Next.js migration",
     website: "https://newartx.com",
+    logo: "/logos/newartx.png",
     tech: ["nextjs", "react", "typescript", "tailwindcss", "figma"],
     bullets: [
       "Leading migration of newartx.com from React.js to Next.js (App Router), achieving improved SSR, SEO, and 40% faster page loads",

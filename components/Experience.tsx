@@ -26,7 +26,7 @@ export default function Experience() {
 
                 <div className="card rounded-2xl p-6">
                   <div className="flex items-start gap-4">
-                    <CompanyLogo company={job.company} />
+                    <CompanyLogo company={job.company} logo={job.logo} />
                     <div>
                       <h3 className="font-serif text-xl italic text-foreground sm:text-2xl">
                         {job.company}
