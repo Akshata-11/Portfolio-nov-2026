@@ -90,7 +90,7 @@ export default function Projects() {
             >
               {projects.map((project) => {
                 const Card = (
-                  <div className="card no-scrollbar group flex h-full flex-col overflow-y-auto rounded-2xl p-5 transition-shadow duration-200 hover:shadow-lg sm:p-8">
+                  <div className="card group flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-shadow duration-200 hover:shadow-lg sm:p-8">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-lg font-medium text-foreground">
                         {project.name}
@@ -102,7 +102,7 @@ export default function Projects() {
                     <p className="mt-1 font-mono text-xs text-muted">
                       {project.subtitle}
                     </p>
-                    <p className="mt-4 flex-1 text-sm leading-relaxed text-muted sm:text-base">
+                    <p className="mt-4 line-clamp-4 flex-1 text-sm leading-relaxed text-muted sm:line-clamp-none sm:text-base">
                       {project.description}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2">
