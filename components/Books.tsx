@@ -5,13 +5,15 @@ import { bookCoverUrl, books, type Book } from "@/lib/resume-data";
 import { playPageFlip } from "@/lib/pageFlipSound";
 
 // Deterministic pseudo-random height/width variance so spines look hand-placed, not uniform.
+// Sized to fit all 9 spines in one mobile viewport without scrolling; scaled
+// back up on larger screens via a CSS transform on the row (see JSX below).
 function spineHeight(i: number) {
-  const variants = [224, 236, 216, 240, 228, 232, 220, 244, 226];
+  const variants = [150, 158, 145, 161, 153, 156, 147, 164, 151];
   return variants[i % variants.length];
 }
 
 function spineWidth(i: number) {
-  const variants = [44, 40, 48, 42, 46, 40, 44, 42, 48];
+  const variants = [29, 26, 32, 28, 30, 26, 29, 28, 32];
   return variants[i % variants.length];
 }
 
@@ -76,7 +78,7 @@ export default function Books() {
         </p>
 
         <div className="no-scrollbar mt-10 overflow-x-auto pb-2">
-          <div className="mx-auto w-fit px-2">
+          <div className="mx-auto w-fit origin-top scale-100 px-2 sm:scale-125 md:scale-150">
             <div className="flex flex-nowrap items-end gap-[3px]">
               {books.map((book, i) => {
                 const pulling = pullingOut === book.title;
