@@ -15,6 +15,12 @@ function spineWidth(i: number) {
   return variants[i % variants.length];
 }
 
+// Vertical spine text has limited height to work with — truncate long
+// titles so they never overflow past the spine, rather than clipping mid-word.
+function spineTitle(title: string, maxLen = 24) {
+  return title.length > maxLen ? `${title.slice(0, maxLen - 1).trimEnd()}…` : title;
+}
+
 // Fine fractal-noise grain, like woven cloth binding — blended over the
 // spine color rather than a geometric crosshatch pattern.
 const CLOTH_GRAIN =
@@ -47,7 +53,7 @@ export default function Books() {
   function close() {
     setOpen(false);
     playPageFlip();
-    setTimeout(() => setSelected(null), 300);
+    setTimeout(() => setSelected(null), 1100);
   }
 
   useEffect(() => {
@@ -112,10 +118,13 @@ export default function Books() {
                 </span>
                 <span className="pointer-events-none absolute inset-x-1 bottom-2 h-px bg-black/20" />
                 <span
-                  className="absolute inset-x-0 bottom-2 top-16 flex items-center justify-center whitespace-nowrap px-1 text-[11px] font-semibold tracking-wide text-white/95 [writing-mode:vertical-rl]"
+                  className={`absolute inset-x-0 bottom-2 top-16 flex items-center justify-center overflow-hidden whitespace-nowrap px-1 font-semibold tracking-wide text-white/95 [writing-mode:vertical-rl] ${
+                    book.title.length > 18 ? "text-[9px]" : "text-[11px]"
+                  }`}
                   style={{ transform: "rotate(180deg)" }}
+                  title={book.title}
                 >
-                  {book.title}
+                  {spineTitle(book.title)}
                 </span>
               </button>
                 );
@@ -191,7 +200,7 @@ export default function Books() {
 
             {/* The cover — hinged on the left, flips open to reveal the page */}
             <div
-              className="absolute inset-0 origin-left rounded-r-sm shadow-2xl transition-transform duration-[900ms] ease-in-out [transform-style:preserve-3d]"
+              className="absolute inset-0 origin-left rounded-r-sm shadow-2xl transition-transform duration-[1100ms] ease-[cubic-bezier(0.65,0,0.35,1)] [transform-style:preserve-3d]"
               style={{ transform: open ? "rotateY(-135deg)" : "rotateY(0deg)" }}
             >
               <div
