@@ -1,6 +1,7 @@
 import { experience } from "@/lib/resume-data";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { TechIcon } from "@/components/techIcons";
+import CompanyLogo from "@/components/CompanyLogo";
 
 export default function Experience() {
   return (
@@ -24,12 +25,17 @@ export default function Experience() {
                 </div>
 
                 <div className="card rounded-2xl p-6">
-                  <h3 className="font-serif text-xl italic text-foreground sm:text-2xl">
-                    {job.company}
-                  </h3>
-                  <p className="font-serif text-sm italic text-muted sm:text-base">
-                    {job.role}
-                  </p>
+                  <div className="flex items-start gap-4">
+                    <CompanyLogo company={job.company} />
+                    <div>
+                      <h3 className="font-serif text-xl italic text-foreground sm:text-2xl">
+                        {job.company}
+                      </h3>
+                      <p className="font-serif text-sm italic text-muted sm:text-base">
+                        {job.role}
+                      </p>
+                    </div>
+                  </div>
                   {job.flair && <p className="mt-2 text-sm text-foreground">{job.flair}</p>}
 
                   <div className="mt-4 border-t border-border pt-4">
