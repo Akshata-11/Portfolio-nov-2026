@@ -47,7 +47,7 @@ export default function Contact() {
       </Reveal>
 
       {/* The postcard */}
-      <div className="relative mx-auto mt-10 h-[480px] w-full max-w-2xl -rotate-1 [perspective:2000px] sm:h-[340px]">
+      <div className="relative mx-auto mt-10 h-[620px] w-full max-w-2xl -rotate-1 [perspective:2000px] sm:h-[340px]">
         <div
           className="relative h-full w-full transition-transform duration-700 ease-in-out [transform-style:preserve-3d]"
           style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
