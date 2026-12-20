@@ -73,6 +73,26 @@ export function PhoneIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export function MapPinIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M19 10c0 5.25-7 11-7 11s-7-5.75-7-11a7 7 0 1 1 14 0Z"
+      />
+      <circle cx="12" cy="10" r="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg

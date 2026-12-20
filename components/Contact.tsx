@@ -9,6 +9,9 @@ import {
   CopyIcon,
   GithubIcon,
   LinkedinIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
   TwitterIcon,
 } from "@/components/icons";
 import Reveal from "@/components/Reveal";
@@ -88,13 +91,22 @@ export default function Contact() {
               type="button"
               onClick={() => setFlipped(false)}
               aria-label="Flip back to the front"
-              className="absolute left-4 top-4 flex items-center gap-1 text-xs text-[#6b5d47] transition-colors hover:text-accent"
+              className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-[#6b5d47] ring-1 ring-[#b8ab8e]/50 transition-colors hover:bg-[#3a3226]/5 hover:text-accent"
             >
-              <ArrowUpRightIcon className="h-3 w-3 rotate-[-135deg]" />
-              Flip back
+              <ArrowUpRightIcon className="h-3.5 w-3.5 rotate-[-135deg]" />
             </button>
 
-            <div className="grid h-full gap-6 pt-7 sm:grid-cols-[1fr_auto_1fr] sm:gap-8 sm:pt-0">
+            {/* Postmark — keeps the postcard motif alive on the back too */}
+            <div
+              aria-hidden="true"
+              className="absolute right-4 top-4 flex h-14 w-14 -rotate-6 items-center justify-center rounded-full border border-dashed border-[#6b5d47]/40 text-center font-mono text-[7px] uppercase leading-tight text-[#6b5d47]/50"
+            >
+              Mumbai
+              <br />
+              India
+            </div>
+
+            <div className="grid h-full gap-6 pt-16 sm:grid-cols-[1fr_auto_1fr] sm:gap-8 sm:pt-12">
               {/* Message side — editable */}
               <div className="flex flex-col text-left">
                 <p className="font-mono text-xs uppercase tracking-widest text-[#9c8f78]">
@@ -135,16 +147,17 @@ export default function Contact() {
                   Or reach me directly
                 </p>
 
-                <div className="mt-2 space-y-1.5 border-t border-[#3a3226]/70 pt-2 text-sm text-[#2a2117] sm:text-base">
+                <div className="mt-2 space-y-2.5 border-t border-[#3a3226]/70 pt-3 text-sm text-[#2a2117] sm:text-base">
                   <div className="flex items-center gap-2">
-                    <a href={`mailto:${profile.email}`} className="hover:text-accent">
+                    <MailIcon className="h-4 w-4 shrink-0 text-[#6b5d47]" />
+                    <a href={`mailto:${profile.email}`} className="truncate hover:text-accent">
                       {profile.email}
                     </a>
                     <button
                       type="button"
                       onClick={copyEmail}
                       aria-label="Copy email address"
-                      className="text-[#6b5d47] transition-colors hover:text-accent"
+                      className="shrink-0 text-[#6b5d47] transition-colors hover:text-accent"
                     >
                       {copied ? (
                         <CheckIcon className="h-4 w-4 text-accent" />
@@ -153,19 +166,23 @@ export default function Contact() {
                       )}
                     </button>
                   </div>
-                  <a href={`tel:${profile.phone}`} className="block hover:text-accent">
+                  <a href={`tel:${profile.phone}`} className="flex items-center gap-2 hover:text-accent">
+                    <PhoneIcon className="h-4 w-4 shrink-0 text-[#6b5d47]" />
                     {profile.phone}
                   </a>
-                  <p>{profile.location}</p>
+                  <p className="flex items-center gap-2">
+                    <MapPinIcon className="h-4 w-4 shrink-0 text-[#6b5d47]" />
+                    {profile.location}
+                  </p>
                 </div>
 
-                <div className="mt-3 flex items-center gap-1 border-t border-[#3a3226]/70 pt-2">
+                <div className="mt-4 flex items-center gap-2 border-t border-[#3a3226]/70 pt-3">
                   <a
                     href={profile.github}
                     target="_blank"
                     rel="noreferrer noopener"
                     aria-label="GitHub profile"
-                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:text-accent"
+                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:bg-[#3a3226]/5 hover:text-accent"
                   >
                     <GithubIcon className="h-5 w-5" />
                   </a>
@@ -174,7 +191,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noreferrer noopener"
                     aria-label="LinkedIn profile"
-                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:text-accent"
+                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:bg-[#3a3226]/5 hover:text-accent"
                   >
                     <LinkedinIcon className="h-5 w-5" />
                   </a>
@@ -183,7 +200,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noreferrer noopener"
                     aria-label="Twitter / X profile"
-                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:text-accent"
+                    className="rounded-full p-1.5 text-[#6b5d47] transition-colors hover:bg-[#3a3226]/5 hover:text-accent"
                   >
                     <TwitterIcon className="h-5 w-5" />
                   </a>
