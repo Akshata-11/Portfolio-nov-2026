@@ -10,8 +10,7 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
       href={`https://open.spotify.com/search/${encodeURIComponent(
         `${track.title} ${track.artist}`,
       )}`}
-      target="_blank"
-      rel="noreferrer noopener"
+      rel="noreferrer"
       aria-label={`Open ${track.title} by ${track.artist} on Spotify`}
       className="group relative block h-28 w-28 shrink-0 sm:h-32 sm:w-32"
       style={{ transform: `rotate(${leans[i % leans.length]}deg)` }}
