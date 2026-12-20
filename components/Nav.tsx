@@ -3,10 +3,7 @@
 import { useEffect, useState } from "react";
 import { sections } from "@/lib/resume-data";
 import LocalTime from "@/components/LocalTime";
-import { CloseIcon, MenuIcon } from "@/components/icons";
-
 export default function Nav() {
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState(sections[0].id);
   const [scrolled, setScrolled] = useState(false);
 
@@ -109,42 +106,8 @@ export default function Nav() {
                 <LocalTime />
               </span>
             )}
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-controls="primary-nav-links"
-              aria-label={open ? "Close menu" : "Open menu"}
-              className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md border border-border text-muted md:hidden"
-            >
-              {open ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
-            </button>
           </nav>
         </div>
-
-        {open && (
-          <div
-            id="primary-nav-links"
-            className="absolute inset-x-0 top-full z-50 mx-auto mt-2 flex max-w-3xl flex-col gap-1 rounded-2xl border border-border bg-background/95 p-3 shadow-lg backdrop-blur-lg md:hidden"
-          >
-            {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                onClick={() => setOpen(false)}
-                className={`flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-foreground/5 hover:text-foreground ${
-                  active === s.id ? "bg-foreground/5 text-foreground" : "text-muted"
-                }`}
-              >
-                {s.label}
-                <span className="rounded border border-border px-1 text-[10px] text-muted">
-                  {s.shortcut}
-                </span>
-              </a>
-            ))}
-          </div>
-        )}
       </header>
     </>
   );
