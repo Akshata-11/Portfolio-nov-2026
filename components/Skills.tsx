@@ -9,10 +9,10 @@ export default function Skills() {
           <span className="text-muted">&amp; Competencies</span>
         </h2>
 
-        <div className="mt-10 border-t border-border">
+        <div className="mt-10">
           {skillGroups.map((group, i) => (
             <div key={group.category}>
-              <div className="grid grid-cols-1 gap-2 border-b border-border py-6 sm:grid-cols-[220px_1fr] sm:gap-6">
+              <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[220px_1fr] sm:gap-6">
                 <p className="text-sm font-medium text-foreground">
                   <span className="mr-2 text-muted">
                     {String(i + 1).padStart(3, "0")}

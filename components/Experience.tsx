@@ -38,7 +38,7 @@ export default function Experience() {
                   </div>
                   {job.flair && <p className="mt-2 text-sm text-foreground">{job.flair}</p>}
 
-                  <div className="mt-4 border-t border-border pt-4">
+                  <div className="mt-4">
                     <ul className="space-y-2.5">
                       {job.bullets.map((b) => (
                         <li key={b} className="flex gap-3 text-sm leading-relaxed text-muted">
