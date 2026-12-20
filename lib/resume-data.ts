@@ -68,6 +68,7 @@ export const experience: ExperienceEntry[] = [
     tech: ["nextjs", "react", "typescript", "tailwindcss", "figma"],
     bullets: [
       "Leading migration of newartx.com from React.js to Next.js (App Router), achieving improved SSR, SEO, and 40% faster page loads",
+      "Leading migration of state/data-fetching logic from Redux to TanStack Query, cutting boilerplate and improving caching, background refetching, and perceived performance",
       "Converting complex Figma designs into pixel-perfect, fully responsive web pages using React components and Tailwind CSS",
       "Building responsive HTML email newsletters with cross-client rendering compatibility across Gmail, Outlook, and Apple Mail",
       "Implementing modern frontend patterns including code splitting, lazy loading, image optimization, and dynamic routing",
