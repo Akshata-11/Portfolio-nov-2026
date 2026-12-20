@@ -25,7 +25,7 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -35,8 +35,8 @@ export default function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      className={`transition-all duration-[400ms] ease-out ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       } ${className ?? ""}`}
     >
       {children}
