@@ -74,7 +74,7 @@ export default function Projects() {
       id="projects"
       ref={sectionRef}
       className="relative"
-      style={{ height: `${projects.length * 45}dvh` }}
+      style={{ height: `${projects.length * 65}dvh` }}
     >
       <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] flex-col justify-center overflow-hidden px-6 py-8 sm:py-16">
         <div className="mx-auto w-full max-w-5xl">
@@ -85,7 +85,7 @@ export default function Projects() {
           <div className="relative mt-5 h-[min(420px,60dvh)] overflow-hidden sm:mt-8 sm:h-[min(480px,60dvh)]">
             <div
               ref={trackRef}
-              className="flex h-full gap-6"
+              className="flex h-full gap-6 transition-transform duration-200 ease-out"
               style={{ transform: `translateX(-${fractionalIndex * step}px)` }}
             >
               {projects.map((project) => {
