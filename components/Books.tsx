@@ -90,7 +90,7 @@ export default function Books() {
   }, [selected]);
 
   return (
-    <section id="books" className="scroll-mt-24 border-b border-border px-6 py-20">
+    <section id="books" className="scroll-mt-24 px-6 py-20">
       <div className="mx-auto max-w-5xl">
         <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Books

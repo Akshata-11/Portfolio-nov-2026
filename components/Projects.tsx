@@ -73,7 +73,7 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative border-b border-border"
+      className="relative"
       style={{ height: `${projects.length * 160}vh` }}
     >
       <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] flex-col justify-center overflow-hidden px-6 py-8 sm:py-16">
