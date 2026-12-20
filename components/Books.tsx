@@ -100,8 +100,8 @@ export default function Books() {
           open it.
         </p>
 
-        <div className="no-scrollbar mt-10 overflow-x-auto pb-2">
-          <div className="mx-auto w-fit px-2">
+        <div className="no-scrollbar mt-10 overflow-x-auto pb-2 pt-6">
+          <div className="mx-auto w-fit px-6">
             <div className="flex flex-nowrap items-end gap-[3px]">
               {books.map((book, i) => {
                 const pulling = pullingOut === book.title;
@@ -185,7 +185,7 @@ export default function Books() {
 
       {selected && (
         <div
-          className="fixed inset-0 z-[60] grid place-items-center bg-black/60 p-4 backdrop-blur-sm animate-[fade-in_280ms_ease-out]"
+          className="fixed inset-0 z-[60] grid place-items-center overflow-hidden bg-black/60 p-4 backdrop-blur-sm animate-[fade-in_280ms_ease-out]"
           onClick={close}
         >
           <div
@@ -193,7 +193,7 @@ export default function Books() {
             aria-modal="true"
             aria-label={selected.title}
             onClick={(e) => e.stopPropagation()}
-            className="relative h-[280px] w-[220px] animate-[scale-in_320ms_cubic-bezier(0.22,1,0.36,1)] [perspective:1800px] sm:h-[380px] sm:w-[300px]"
+            className="relative h-[min(280px,70vh)] w-[min(220px,70vw)] animate-[scale-in_320ms_cubic-bezier(0.22,1,0.36,1)] [perspective:1800px] sm:h-[380px] sm:w-[300px]"
           >
             {/* Page-edge sliver — gives the closed/open book visible thickness */}
             <div
