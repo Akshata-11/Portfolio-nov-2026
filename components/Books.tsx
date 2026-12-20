@@ -101,7 +101,7 @@ export default function Books() {
         </p>
 
         <div className="no-scrollbar mt-10 overflow-hidden pb-8 pt-6">
-          <div className="mx-auto w-fit px-6">
+          <div className="mx-auto w-fit px-3">
             <div className="flex flex-nowrap items-end gap-[3px]">
               {books.map((book, i) => {
                 const pulling = pullingOut === book.title;
@@ -158,7 +158,7 @@ export default function Books() {
 
             <div className="relative">
               <div
-                className="h-4 w-[calc(100%+3rem)] -translate-x-6 rounded-[2px]"
+                className="h-4 w-[calc(100%+1.5rem)] -translate-x-3 rounded-[2px]"
                 style={{
                   background: "linear-gradient(180deg, #a9754a 0%, #7a4e2a 55%, #5c3a1f 100%)",
                   boxShadow: "0 6px 12px rgba(0,0,0,.25)",
