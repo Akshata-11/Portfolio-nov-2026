@@ -41,6 +41,30 @@ function spineWidth(i: number) {
   return `clamp(${min}px, 7vw, ${max}px)`;
 }
 
+// The cover-art thumbnail's height scales with spine width (2:3 aspect
+// ratio), so the text region below it must scale too — a fixed offset
+// left almost no room for text at the small end of the spine's own
+// clamp() range, clipping the start of the title.
+function spineTextTop(i: number) {
+  const [minW, maxW] = [
+    [29, 44],
+    [26, 40],
+    [32, 48],
+    [28, 42],
+    [30, 46],
+    [26, 40],
+    [29, 44],
+    [28, 42],
+    [32, 48],
+  ][i % 9];
+  const coverTop = 6; // top-1.5
+  const inset = 8; // inset-x-1 (4px) on each side
+  const gap = 6;
+  const minTop = Math.round(coverTop + (minW - inset) * 1.5 + gap);
+  const maxTop = Math.round(coverTop + (maxW - inset) * 1.5 + gap);
+  return `clamp(${minTop}px, 20vw, ${maxTop}px)`;
+}
+
 // Vertical spine text has limited height to work with — truncate long
 // titles so they never overflow past the spine, rather than clipping mid-word.
 function spineTitle(title: string, maxLen = 24) {
@@ -148,10 +172,10 @@ export default function Books() {
                 </span>
                 <span className="pointer-events-none absolute inset-x-1 bottom-2 h-px bg-black/20" />
                 <span
-                  className={`absolute inset-x-0 bottom-2 top-16 flex items-center justify-center overflow-hidden whitespace-nowrap px-1 font-semibold tracking-wide text-white/95 [writing-mode:vertical-rl] ${
+                  className={`absolute inset-x-0 bottom-2 flex items-center justify-center overflow-hidden whitespace-nowrap px-1 font-semibold tracking-wide text-white/95 [writing-mode:vertical-rl] ${
                     book.title.length > 18 ? "text-[9px]" : "text-[11px]"
                   }`}
-                  style={{ transform: "rotate(180deg)" }}
+                  style={{ top: spineTextTop(i), transform: "rotate(180deg)" }}
                   title={book.title}
                 >
                   {spineTitle(book.title)}
