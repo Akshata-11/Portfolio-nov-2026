@@ -25,12 +25,8 @@
   --font-display: var(--font-playfair-display);
 }
 
-html,
-body {
-  overflow-x: hidden;
-}
-
 html {
+  overflow-x: hidden;
   scroll-behavior: smooth;
   scrollbar-color: var(--accent) var(--background);
 }
