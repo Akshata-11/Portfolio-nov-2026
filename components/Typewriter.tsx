@@ -67,7 +67,7 @@ export default function Typewriter({
     <span className={className}>
       <span aria-hidden="true">
         {rendered}
-        <span className="caret-blink ml-1 inline-block h-[1em] w-[2px] translate-y-[3px] animate-[blink_1.1s_ease-in-out_infinite] bg-current align-middle" />
+        <span className="caret-blink ml-1 inline-block h-[0.85em] w-[2px] align-baseline animate-[blink_1.1s_ease-in-out_infinite] bg-current" />
       </span>
       <span className="sr-only">{fullText}</span>
     </span>
