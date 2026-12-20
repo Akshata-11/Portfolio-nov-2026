@@ -64,7 +64,7 @@ export default function Nav() {
         AK
       </a>
 
-      <header className="sticky top-0 z-40 px-5">
+      <header className="sticky top-0 z-40 hidden px-5 md:block">
         <div
           className={`mx-auto transition-all duration-500 ease-out ${
             scrolled
