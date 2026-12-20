@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { bookCoverUrl, books, type Book } from "@/lib/resume-data";
 import { playPageFlip } from "@/lib/pageFlipSound";
+import Reveal from "@/components/Reveal";
 
 // Deterministic pseudo-random height/width variance so spines look hand-placed,
 // not uniform. Each returns a clamp() so spines are small enough to all fit in
@@ -92,13 +93,15 @@ export default function Books() {
   return (
     <section id="books" className="scroll-mt-24 px-6 py-20">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Books
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm text-muted">
-          A few books that shaped how I think about building things. Click one to
-          open it.
-        </p>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Books
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm text-muted">
+            A few books that shaped how I think about building things. Click one to
+            open it.
+          </p>
+        </Reveal>
 
         <div className="no-scrollbar mt-10 overflow-hidden pb-8 pt-6">
           <div className="mx-auto w-fit px-3">
@@ -138,6 +141,8 @@ export default function Books() {
                   <img
                     src={bookCoverUrl(book)}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </span>

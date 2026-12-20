@@ -11,6 +11,7 @@ import {
   LinkedinIcon,
   TwitterIcon,
 } from "@/components/icons";
+import Reveal from "@/components/Reveal";
 
 export default function Contact() {
   const [flipped, setFlipped] = useState(false);
@@ -33,14 +34,14 @@ export default function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-24 px-6 py-24">
-      <div className="mx-auto max-w-3xl text-center">
+      <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Contact
         </h2>
         <p className="mt-4 text-muted">
           Open to frontend roles and freelance React / Next.js work.
         </p>
-      </div>
+      </Reveal>
 
       {/* The postcard */}
       <div className="relative mx-auto mt-10 h-[480px] w-full max-w-2xl -rotate-1 [perspective:2000px] sm:h-[340px]">
