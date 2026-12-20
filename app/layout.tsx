@@ -32,6 +32,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jetbrainsMono.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-foreground">
+        {/* Soft ambient background blobs — blurred rather than a hard-edged
+            CSS gradient, for a smooth diffuse glow instead of visible rings. */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-blue-500/20 blur-[120px]" />
+          <div className="absolute -right-20 top-1/4 h-[28rem] w-[28rem] rounded-full bg-blue-400/10 blur-[120px]" />
+          <div className="absolute -left-20 bottom-1/4 h-[30rem] w-[30rem] rounded-full bg-yellow-300/20 blur-[120px]" />
+          <div className="absolute -right-24 -bottom-24 h-[30rem] w-[30rem] rounded-full bg-pink-400/15 blur-[120px]" />
+        </div>
         {children}
       </body>
     </html>
