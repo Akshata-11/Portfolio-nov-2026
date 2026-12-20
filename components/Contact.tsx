@@ -82,7 +82,7 @@ export default function Contact() {
 
           {/* Back — visitor writes a message here */}
           <div
-            className={`absolute inset-0 overflow-y-auto overflow-x-hidden rounded-sm bg-[#f7f1e3] p-6 shadow-xl ring-1 ring-black/5 [backface-visibility:hidden] sm:p-8 ${
+            className={`no-scrollbar absolute inset-0 overflow-y-auto overflow-x-hidden rounded-sm bg-[#f7f1e3] p-6 shadow-xl ring-1 ring-black/5 [backface-visibility:hidden] sm:p-8 ${
               flipped ? "" : "pointer-events-none"
             }`}
             style={{ transform: "rotateY(180deg)" }}
