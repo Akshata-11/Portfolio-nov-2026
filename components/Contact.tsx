@@ -117,7 +117,7 @@ export default function Contact() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Say hi, pitch a role, whatever's on your mind..."
                   rows={5}
-                  className="mt-2 w-full flex-1 resize-none bg-transparent text-sm leading-[1.9] text-[#2a2117] placeholder:text-[#9c8f78] focus:outline-none sm:text-base"
+                  className="no-scrollbar mt-2 w-full flex-1 resize-none bg-transparent text-sm leading-[1.9] text-[#2a2117] placeholder:text-[#9c8f78] focus:outline-none sm:text-base"
                   style={{
                     backgroundImage:
                       "repeating-linear-gradient(to bottom, transparent, transparent 1.75em, color-mix(in srgb, #3a3226 25%, transparent) 1.75em, color-mix(in srgb, #3a3226 25%, transparent) calc(1.75em + 1px))",

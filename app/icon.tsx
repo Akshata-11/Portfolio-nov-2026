@@ -13,11 +13,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0e0e0e",
-          color: "#ffffff",
+          background: "#ffffff",
+          color: "#0e0e0e",
           fontSize: 16,
           fontWeight: 700,
           borderRadius: "50%",
+          border: "2px solid #0e0e0e",
         }}
       >
         AK
