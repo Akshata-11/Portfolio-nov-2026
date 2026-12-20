@@ -74,7 +74,7 @@ export default function Projects() {
       id="projects"
       ref={sectionRef}
       className="relative"
-      style={{ height: `${projects.length * 90}vh` }}
+      style={{ height: `${projects.length * 70}dvh` }}
     >
       <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] flex-col justify-center overflow-hidden px-6 py-8 sm:py-16">
         <div className="mx-auto w-full max-w-5xl">
