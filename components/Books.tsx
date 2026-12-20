@@ -100,7 +100,7 @@ export default function Books() {
           open it.
         </p>
 
-        <div className="no-scrollbar mt-10 overflow-x-auto overflow-y-hidden pb-8 pt-6">
+        <div className="no-scrollbar mt-10 overflow-hidden pb-8 pt-6">
           <div className="mx-auto w-fit px-6">
             <div className="flex flex-nowrap items-end gap-[3px]">
               {books.map((book, i) => {
