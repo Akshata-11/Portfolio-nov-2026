@@ -35,7 +35,7 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
             style={{ backgroundColor: track.color }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={track.art} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <img src={track.art} alt="" decoding="async" className="h-full w-full object-cover" />
           </div>
           <div className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f1e6] sm:h-1.5 sm:w-1.5" />
         </div>
@@ -44,7 +44,7 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
       {/* The album cover */}
       <div className="relative z-10 h-full w-full overflow-hidden rounded-md shadow-lg ring-1 ring-black/10 transition-transform duration-300 ease-out group-hover:-translate-y-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={track.art} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <img src={track.art} alt="" decoding="async" className="h-full w-full object-cover" />
         <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
           {track.genre}
         </span>

@@ -66,6 +66,7 @@ export default function Contact() {
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
               alt="The Starry Night, Vincent van Gogh"
               fill
+              loading="eager"
               sizes="(max-width: 672px) 100vw, 672px"
               className="object-cover"
             />

@@ -11,6 +11,8 @@ export default function Projects() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [fractionalIndex, setFractionalIndex] = useState(0);
   const [step, setStep] = useState(0);
+  const targetRef = useRef(0);
+  const displayedRef = useRef(0);
 
   useEffect(() => {
     function measure() {
@@ -25,16 +27,36 @@ export default function Projects() {
       const vh = window.innerHeight;
       const runway = rect.height - vh;
       const progress = runway > 0 ? Math.min(Math.max(-rect.top / runway, 0), 1) : 0;
-      setFractionalIndex(progress * (projects.length - 1));
+      targetRef.current = progress * (projects.length - 1);
     }
 
     measure();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
+
+    // Continuously ease the displayed position toward the scroll-driven
+    // target every frame, rather than a fixed-duration CSS transition —
+    // a CSS transition can fall behind during fast scrolling and then
+    // visibly "catch up" once the user stops, looking like a rushed snap
+    // right at the end. This stays caught up within a frame or two always.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ease = reduceMotion ? 1 : 0.18;
+
+    let raf = 0;
+    function tick() {
+      const diff = targetRef.current - displayedRef.current;
+      displayedRef.current += diff * ease;
+      if (Math.abs(diff) < 0.001) displayedRef.current = targetRef.current;
+      setFractionalIndex(displayedRef.current);
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -88,7 +110,7 @@ export default function Projects() {
           <div className="relative mt-5 h-[min(420px,60dvh)] overflow-hidden sm:mt-8 sm:h-[min(480px,60dvh)]">
             <div
               ref={trackRef}
-              className="flex h-full gap-6 transition-transform duration-200 ease-out"
+              className="flex h-full gap-6"
               style={{ transform: `translateX(-${fractionalIndex * step}px)` }}
             >
               {projects.map((project) => {
