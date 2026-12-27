@@ -1,18 +1,15 @@
 import { certifications, education, research } from "@/lib/resume-data";
-import Reveal from "@/components/Reveal";
 
 export default function Education() {
   return (
     <section id="education" className="scroll-mt-24 px-6 py-20">
       <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Education &amp; Research
-          </h2>
-        </Reveal>
+        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Education &amp; Research
+        </h2>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <Reveal className="card rounded-2xl p-6">
+          <div className="card rounded-2xl p-6">
             <h3 className="text-base font-medium text-foreground">
               {education.degree}
             </h3>
@@ -32,9 +29,9 @@ export default function Education() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal className="card rounded-2xl p-6" delay={100}>
+          <div className="card rounded-2xl p-6">
             <h3 className="text-base font-medium text-foreground">
               {research.org}
             </h3>
@@ -49,7 +46,7 @@ export default function Education() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

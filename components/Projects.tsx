@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/resume-data";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { TechIcon } from "@/components/techIcons";
-import Reveal from "@/components/Reveal";
 
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -101,11 +100,9 @@ export default function Projects() {
     >
       <div className="sticky top-14 flex h-[calc(100dvh-3.5rem)] flex-col justify-center overflow-hidden px-6 py-8 sm:py-16">
         <div className="mx-auto w-full max-w-5xl">
-          <Reveal>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-              Projects
-            </h2>
-          </Reveal>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+            Projects
+          </h2>
 
           <div className="relative mt-5 h-[min(420px,60dvh)] overflow-hidden sm:mt-8 sm:h-[min(480px,60dvh)]">
             <div

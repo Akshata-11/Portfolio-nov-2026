@@ -1,6 +1,5 @@
 import type { Track } from "@/lib/resume-data";
 import { tracks } from "@/lib/resume-data";
-import Reveal from "@/components/Reveal";
 
 // Deterministic lean angles so each cover looks hand-placed, not uniform.
 const leans = [-4, 3, -2, 5, -3, 2];
@@ -57,15 +56,13 @@ export default function Music() {
   return (
     <section id="music" className="scroll-mt-24 px-6 py-20">
       <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Music
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm text-muted">
-            What&apos;s usually playing while I code. Hover a cover, then click to
-            open it in Spotify.
-          </p>
-        </Reveal>
+        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Music
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          What&apos;s usually playing while I code. Hover a cover, then click to
+          open it in Spotify.
+        </p>
 
         {/* Mobile: staggered two-column zigzag (odd items offset down).
             sm+: back to the original single scrollable row. */}
