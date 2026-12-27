@@ -21,12 +21,12 @@ function AlbumCard({ track, i }: { track: Track; i: number }) {
           disc div so the two transforms don't clash. */}
       <div className="pointer-events-none absolute left-1/2 top-0 z-0 h-[65%] w-[65%] -translate-x-1/2 -translate-y-[40%] opacity-100 transition-opacity duration-300 ease-out sm:h-[85%] sm:w-[85%] sm:-translate-y-[15%] sm:opacity-0 sm:group-hover:-translate-y-[55%] sm:group-hover:opacity-100">
         <div
-          className="h-full w-full animate-spin rounded-full sm:[animation-play-state:paused] sm:group-hover:[animation-play-state:running]"
+          className="h-full w-full animate-spin rounded-full will-change-transform sm:[animation-play-state:paused] sm:group-hover:[animation-play-state:running]"
           style={{
             background:
               "repeating-radial-gradient(circle at center, #1a1a1a 0px, #1a1a1a 2px, #090909 2px, #090909 4px)",
             boxShadow: "0 6px 16px rgba(0,0,0,.4)",
-            animationDuration: "4s",
+            animationDuration: "6s",
           }}
         >
           <div

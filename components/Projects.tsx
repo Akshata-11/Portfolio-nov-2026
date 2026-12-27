@@ -8,25 +8,53 @@ import { TechIcon } from "@/components/techIcons";
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [fractionalIndex, setFractionalIndex] = useState(0);
-  const [step, setStep] = useState(0);
+  const [active, setActive] = useState(0);
   const targetRef = useRef(0);
   const displayedRef = useRef(0);
 
   useEffect(() => {
+    let step = 0;
+    let raf = 0;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ease = reduceMotion ? 1 : 0.14;
+
+    // The transform is written straight to the DOM instead of through React
+    // state, so easing never triggers a re-render. The frame loop also stops
+    // as soon as the position settles and restarts on the next scroll.
+    function apply() {
+      const track = trackRef.current;
+      if (track) {
+        track.style.transform = `translate3d(${-displayedRef.current * step}px, 0, 0)`;
+      }
+      setActive(Math.round(displayedRef.current));
+    }
+
+    function tick() {
+      const diff = targetRef.current - displayedRef.current;
+      if (Math.abs(diff) < 0.001) {
+        displayedRef.current = targetRef.current;
+        raf = 0;
+      } else {
+        displayedRef.current += diff * ease;
+        raf = requestAnimationFrame(tick);
+      }
+      apply();
+    }
+
     function measure() {
       const card = trackRef.current?.children[0] as HTMLElement | undefined;
-      if (card) setStep(card.offsetWidth + 24); // card width + gap-6
+      if (card) step = card.offsetWidth + 24; // card width + gap-6
+      apply();
     }
 
     function onScroll() {
       const section = sectionRef.current;
       if (!section) return;
       const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const runway = rect.height - vh;
+      const runway = rect.height - window.innerHeight;
       const progress = runway > 0 ? Math.min(Math.max(-rect.top / runway, 0), 1) : 0;
       targetRef.current = progress * (projects.length - 1);
+      if (!raf) raf = requestAnimationFrame(tick);
     }
 
     measure();
@@ -34,32 +62,12 @@ export default function Projects() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
 
-    // Continuously ease the displayed position toward the scroll-driven
-    // target every frame, rather than a fixed-duration CSS transition —
-    // a CSS transition can fall behind during fast scrolling and then
-    // visibly "catch up" once the user stops, looking like a rushed snap
-    // right at the end. This stays caught up within a frame or two always.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ease = reduceMotion ? 1 : 0.18;
-
-    let raf = 0;
-    function tick() {
-      const diff = targetRef.current - displayedRef.current;
-      displayedRef.current += diff * ease;
-      if (Math.abs(diff) < 0.001) displayedRef.current = targetRef.current;
-      setFractionalIndex(displayedRef.current);
-      raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
       cancelAnimationFrame(raf);
     };
   }, []);
-
-  const active = Math.round(fractionalIndex);
 
   function goTo(index: number) {
     const section = sectionRef.current;
@@ -107,8 +115,7 @@ export default function Projects() {
           <div className="relative mt-5 h-[min(420px,60dvh)] overflow-hidden sm:mt-8 sm:h-[min(480px,60dvh)]">
             <div
               ref={trackRef}
-              className="flex h-full gap-6"
-              style={{ transform: `translateX(-${fractionalIndex * step}px)` }}
+              className="flex h-full gap-6 will-change-transform"
             >
               {projects.map((project) => {
                 const Card = (
