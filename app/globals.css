@@ -28,9 +28,13 @@
 html {
   overflow-x: hidden;
   scroll-behavior: smooth;
-  scrollbar-color: var(--accent) var(--background);
 }
 
+/* Chrome / Edge / Safari: slim custom bar with no arrow buttons. Note Chrome
+   121+ ignores every ::-webkit-scrollbar rule on an element that also sets
+   scrollbar-color/-width, so the standard props must NOT be set alongside
+   these — doing so gave Chrome its default chunky scrollbar with arrows,
+   which looked clipped at the window edge. */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -46,6 +50,14 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--accent) 85%, black);
+}
+
+/* Firefox has no ::-webkit-scrollbar; use the standard props there only. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
