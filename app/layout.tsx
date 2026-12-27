@@ -25,6 +25,23 @@ export const metadata: Metadata = {
   },
 };
 
+// Soft ambient glow drawn as one layer of gradients with a gaussian-like
+// falloff (many eased stops, no hard edge). This replaced four fixed
+// `blur-[120px]` elements: large blur filters on fixed layers eat GPU memory
+// on phones, which made the browser drop already-painted sections while
+// scrolling back up (they came back blank/late).
+function glow(rgb: string, alpha: number, at: string, radius: number) {
+  const a = (k: number) => `rgb(${rgb} / ${+(alpha * k).toFixed(4)})`;
+  return `radial-gradient(circle ${radius}px at ${at}, ${a(1)} 0%, ${a(0.85)} 22%, ${a(0.55)} 42%, ${a(0.28)} 60%, ${a(0.1)} 78%, ${a(0.02)} 92%, transparent 100%)`;
+}
+
+const AMBIENT_BACKGROUND = [
+  glow("59 130 246", 0.2, "128px 128px", 520), // blue, top-left
+  glow("96 165 250", 0.1, "calc(100% - 144px) calc(25% + 224px)", 480), // blue, right
+  glow("253 224 71", 0.2, "160px calc(75% - 240px)", 500), // yellow, left
+  glow("244 114 182", 0.15, "calc(100% - 144px) calc(100% - 144px)", 500), // pink, bottom-right
+].join(", ");
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -36,14 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preconnect" href="https://is1-ssl.mzstatic.com" />
       </head>
       <body className="min-h-full flex flex-col text-foreground">
-        {/* Soft ambient background blobs — blurred rather than a hard-edged
-            CSS gradient, for a smooth diffuse glow instead of visible rings. */}
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-blue-500/20 blur-[120px] transform-gpu" />
-          <div className="absolute -right-20 top-1/4 h-[28rem] w-[28rem] rounded-full bg-blue-400/10 blur-[120px] transform-gpu" />
-          <div className="absolute -left-20 bottom-1/4 h-[30rem] w-[30rem] rounded-full bg-yellow-300/20 blur-[120px] transform-gpu" />
-          <div className="absolute -right-24 -bottom-24 h-[30rem] w-[30rem] rounded-full bg-pink-400/15 blur-[120px] transform-gpu" />
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10"
+          style={{ background: AMBIENT_BACKGROUND }}
+        />
         {children}
       </body>
     </html>
