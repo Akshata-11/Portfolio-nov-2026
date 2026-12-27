@@ -15,6 +15,24 @@ import {
   TwitterIcon,
 } from "@/components/icons";
 
+// A stylized reaching hand (pointing right, index finger extended) for the
+// "Creation of Adam" motif. The right-hand copy is mirrored via CSS.
+function ReachingHand({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 40" fill="currentColor" aria-hidden="true" className={className}>
+      <rect x="0" y="13" width="14" height="16" rx="2" />
+      <path d="M12 13 Q28 9 36 15 L36 33 Q24 38 12 29 Z" />
+      <g fill="none" stroke="currentColor" strokeLinecap="round">
+        <path d="M32 17 L61 19" strokeWidth="4.5" />
+        <path d="M33 23 L50 25" strokeWidth="4.5" />
+        <path d="M33 28.5 L46 30" strokeWidth="4.5" />
+        <path d="M33 33.5 L42 34.5" strokeWidth="4" />
+        <path d="M16 31 Q22 38 32 37" strokeWidth="4.5" />
+      </g>
+    </svg>
+  );
+}
+
 export default function Contact() {
   const [flipped, setFlipped] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -104,6 +122,32 @@ export default function Contact() {
               Mumbai
               <br />
               India
+            </div>
+
+            {/* Creation-of-Adam hands — start apart, drift together once the
+                card has flipped so the fingertips almost touch. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-3 h-9 w-28 -translate-x-1/2 text-[#3a3226]/70"
+            >
+              <div
+                className="absolute left-0 top-0 h-full transition-transform duration-[1100ms] ease-out"
+                style={{
+                  transform: flipped ? "translateX(0)" : "translateX(-18px)",
+                  transitionDelay: flipped ? "350ms" : "0ms",
+                }}
+              >
+                <ReachingHand className="h-full w-auto -rotate-3" />
+              </div>
+              <div
+                className="absolute right-0 top-0 h-full transition-transform duration-[1100ms] ease-out"
+                style={{
+                  transform: flipped ? "translateX(0)" : "translateX(18px)",
+                  transitionDelay: flipped ? "350ms" : "0ms",
+                }}
+              >
+                <ReachingHand className="h-full w-auto -scale-x-100 rotate-3" />
+              </div>
             </div>
 
             <div className="grid h-full gap-6 pt-16 sm:grid-cols-[1fr_auto_1fr] sm:gap-8 sm:pt-12">
