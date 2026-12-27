@@ -160,7 +160,7 @@ export default function Books() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={bookCoverUrl(book)}
+                    src={bookCoverUrl(book, "M")}
                     alt=""
                     decoding="async"
                     className="h-full w-full object-cover"

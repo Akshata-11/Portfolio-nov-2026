@@ -218,42 +218,42 @@ export const tracks: Track[] = [
     genre: "Hip-Hop",
     title: "luther",
     artist: "Kendrick Lamar & SZA",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/600x600bb.jpg",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/300x300bb.jpg",
     color: "#A855F7",
   },
   {
     genre: "Hip-Hop",
     title: "Runaway (feat. Pusha T)",
     artist: "Kanye West",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d1/74/da/d174dacf-5782-dfe2-19f7-ce037dcd0237/00602527584935.rgb.jpg/600x600bb.jpg",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d1/74/da/d174dacf-5782-dfe2-19f7-ce037dcd0237/00602527584935.rgb.jpg/300x300bb.jpg",
     color: "#EF4444",
   },
   {
     genre: "Pop",
     title: "Lost in It",
     artist: "Gracie Abrams",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/d4/d3/10d4d3c1-1832-f04c-5883-39fe81ed21fa/26UM1IM32920.rgb.jpg/600x600bb.jpg",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/d4/d3/10d4d3c1-1832-f04c-5883-39fe81ed21fa/26UM1IM32920.rgb.jpg/300x300bb.jpg",
     color: "#F472B6",
   },
   {
     genre: "R&B",
     title: "Save Your Tears",
     artist: "The Weeknd",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/3a/f7/833af71b-2e0c-3303-24f5-8f5c546c073b/20UMGIM21167.rgb.jpg/600x600bb.jpg",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/3a/f7/833af71b-2e0c-3303-24f5-8f5c546c073b/20UMGIM21167.rgb.jpg/300x300bb.jpg",
     color: "#38BDF8",
   },
   {
     genre: "Indie",
     title: "Co2",
     artist: "Prateek Kuhad",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/b2/5e/13b25e33-746d-9567-0c36-b11af5b55ab0/075679754943.jpg/600x600bb.jpg",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/13/b2/5e/13b25e33-746d-9567-0c36-b11af5b55ab0/075679754943.jpg/300x300bb.jpg",
     color: "#84CC16",
   },
   {
     genre: "Pop",
     title: "L'AMOUR DE MA VIE",
     artist: "Billie Eilish",
-    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg",
+    art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/300x300bb.jpg",
     color: "#FACC15",
   },
 ];
@@ -267,8 +267,10 @@ export type Book = {
   summary: string;
 };
 
-export function bookCoverUrl(book: Book) {
-  return book.coverUrl ?? `https://covers.openlibrary.org/b/id/${book.coverId}-L.jpg`;
+// Open Library serves S/M/L sizes; spines only need M, the opened book wants L.
+export function bookCoverUrl(book: Book, size: "M" | "L" = "L") {
+  const url = book.coverUrl ?? `https://covers.openlibrary.org/b/id/${book.coverId}-L.jpg`;
+  return url.replace("-L.jpg", `-${size}.jpg`);
 }
 
 export const books: Book[] = [

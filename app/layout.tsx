@@ -31,6 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${jetbrainsMono.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://covers.openlibrary.org" />
+        <link rel="preconnect" href="https://is1-ssl.mzstatic.com" />
+      </head>
       <body className="min-h-full flex flex-col text-foreground">
         {/* Soft ambient background blobs — blurred rather than a hard-edged
             CSS gradient, for a smooth diffuse glow instead of visible rings. */}
