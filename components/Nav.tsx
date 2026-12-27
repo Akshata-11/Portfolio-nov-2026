@@ -71,7 +71,7 @@ export default function Nav() {
           a margin, so the header never changes the page's layout height. */}
       <header className="sticky top-0 z-40 hidden h-14 px-5 md:block">
         <div
-          className={`mx-auto transition-[max-width,transform,background-color,box-shadow,border-radius,backdrop-filter] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
+          className={`mx-auto transition-[max-width,translate,background-color,box-shadow,border-radius,backdrop-filter] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
             scrolled
               ? "max-w-3xl translate-y-3 rounded-2xl bg-background/60 shadow-md backdrop-blur-lg"
               : "max-w-5xl translate-y-0 rounded-none bg-transparent"
@@ -79,7 +79,7 @@ export default function Nav() {
         >
           <nav className="relative mx-auto h-14 px-6" aria-label="Primary">
             <div
-              className={`absolute top-1/2 hidden -translate-y-1/2 items-center gap-1 transition-[left,transform] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] md:flex ${
+              className={`absolute top-1/2 hidden -translate-y-1/2 items-center gap-1 transition-[left,translate] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] md:flex ${
                 scrolled ? "left-1/2 -translate-x-1/2" : "left-0 translate-x-0"
               }`}
             >

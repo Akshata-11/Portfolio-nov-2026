@@ -141,7 +141,9 @@ export default function Books() {
                 style={{
                   height: spineHeight(i),
                   width: spineWidth(i),
-                  transition: `transform ${pulling ? PULL_OUT_MS : 200}ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow ${pulling ? PULL_OUT_MS : 200}ms ease-out`,
+                  // Tailwind v4 compiles translate-*/scale-* to the standalone
+                  // `translate`/`scale` properties, so they must be listed here.
+                  transition: `translate ${pulling ? PULL_OUT_MS : 200}ms cubic-bezier(0.22, 1, 0.36, 1), scale ${pulling ? PULL_OUT_MS : 200}ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow ${pulling ? PULL_OUT_MS : 200}ms ease-out`,
                   backgroundImage: [
                     CLOTH_GRAIN,
                     "linear-gradient(90deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.06) 10%, transparent 18%, transparent 82%, rgba(0,0,0,.25) 94%, rgba(0,0,0,.4) 100%)",
